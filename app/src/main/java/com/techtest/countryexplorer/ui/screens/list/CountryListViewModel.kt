@@ -4,22 +4,22 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.techtest.countryexplorer.data.model.CountryDto
 import com.techtest.countryexplorer.data.network.RetrofitInstance
+import com.techtest.countryexplorer.domain.usecase.FetchCountryListByCodeUseCase
+import com.techtest.countryexplorer.domain.usecase.FetchCountryListUseCase
+import com.techtest.countryexplorer.ui.utils.start
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class CountryListViewModel : ViewModel() {
+class CountryListViewModel(
+    private val fetchCountryListUseCase: FetchCountryListUseCase,
+    private val fetchCountryListByCodeUseCase: FetchCountryListByCodeUseCase,
+): ViewModel() {
 
-    private val _countries = MutableStateFlow<List<CountryDto>>(emptyList())
+    private val _countryListState = MutableStateFlow<CountryListState>(CountryListState.Loading)
 
     private val _filteredCountries = MutableStateFlow<List<CountryDto>>(emptyList())
     val filteredCountries: StateFlow<List<CountryDto>> = _filteredCountries
-
-    private val _isLoading = MutableStateFlow(false)
-    val isLoading: StateFlow<Boolean> = _isLoading
-
-    private val _error = MutableStateFlow<String?>(null)
-    val error: StateFlow<String?> = _error
 
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery
@@ -33,16 +33,15 @@ class CountryListViewModel : ViewModel() {
 
     fun loadCountries() {
         viewModelScope.launch {
-            _isLoading.value = true
-            _error.value = null
-            try {
-                val result = RetrofitInstance.api.getAllCountries()
-                _countries.value = result
-                applyFilters()
-            } catch (e: Exception) {
-                _error.value = "Error al cargar países: ${e.message}"
-            } finally {
-                _isLoading.value = false
+            val result = fetchCountryListUseCase.invoke()
+            when(result) {
+                is Result.Success -> {
+                    _countryListState.value = CountryListState.Success(result.data)
+                    _filteredCountries.value = result.data
+                }
+                is Result.Error -> {
+                    _countryListState.value = CountryListState.Error(result.exception)
+                }
             }
         }
     }
@@ -58,7 +57,7 @@ class CountryListViewModel : ViewModel() {
     }
 
     private fun applyFilters() {
-        var result = _countries.value
+        var result = _filteredCountries.value
 
         if (_selectedRegion.value != "All") {
             result = result.filter { it.region == _selectedRegion.value }

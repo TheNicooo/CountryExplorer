@@ -10,5 +10,12 @@ interface CountryApiService {
     suspend fun getAllCountries(): List<CountryDto>
 
     @GET("alpha/{code}")
-    suspend fun getCountryByCode(@Path("code") code: String): List<CountryDto>
+    suspend fun getCountriesByCode(
+        @Path("code") code: String
+    ): List<CountryDto>
+
+    @GET("alpha/{code}")
+    suspend fun getCountryById(
+        @Path("code") code: String
+    ): CountryDto?
 }

@@ -1,7 +1,13 @@
 package com.techtest.countryexplorer.ui.screens.detail
 
-/**
- * Contrato MVI para la pantalla de detalle del país.
- */
+import com.techtest.countryexplorer.domain.model.CountryModel
 
-// TODO: Implementar el contrato MVI aquí
+sealed class CountryDetailState {
+    object Loading : CountryDetailState()
+    data class Success(
+        val countryDetail: CountryModel
+    ) : CountryDetailState()
+    data class Error(
+        val message: String
+    ) : CountryDetailState()
+}
