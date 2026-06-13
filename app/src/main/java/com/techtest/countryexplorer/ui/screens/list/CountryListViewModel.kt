@@ -2,7 +2,6 @@ package com.techtest.countryexplorer.ui.screens.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.techtest.countryexplorer.domain.usecase.FetchCountryListByCodeUseCase
 import com.techtest.countryexplorer.domain.usecase.FetchCountryListUseCase
 import com.techtest.countryexplorer.ui.di.IoDispatcher
 import com.techtest.countryexplorer.ui.utils.failure
@@ -20,9 +19,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 
 @HiltViewModel
 class CountryListViewModel @Inject constructor(
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-    private val fetchCountryListUseCase: FetchCountryListUseCase,
-    private val fetchCountryListByCodeUseCase: FetchCountryListByCodeUseCase,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    private val fetchCountryListUseCase: FetchCountryListUseCase
 ): ViewModel() {
 
     private val _state = MutableStateFlow<CountryListState>(CountryListState.Loading)

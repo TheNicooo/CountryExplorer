@@ -1,6 +1,7 @@
 package com.techtest.countryexplorer.data.network.dto
 
 data class CountryDto(
+    val uuid: String?,
     val name: NameDto?,
     val capital: List<String>?,
     val region: String?,
@@ -8,7 +9,7 @@ data class CountryDto(
     val population: Long?,
     val area: Double?,
     val flags: FlagsDto?,
-    val latlng: List<Double>?,
+    val coordinates: CoordinateDto?,
     val languages: Map<String, String>?,
     val currencies: Map<String, CurrencyDto>?,
     val borders: List<String>?,
@@ -29,4 +30,9 @@ data class FlagsDto(
 data class CurrencyDto(
     val name: String?,
     val symbol: String?
+)
+
+data class CoordinateDto(
+    val lat: Double?,
+    val lng: Double?
 )

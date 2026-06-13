@@ -1,6 +1,7 @@
 package com.techtest.countryexplorer.domain.model
 
 data class CountryModel(
+    val id: String,
     val commonName: String,
     val officialName: String,
     val capital: String,

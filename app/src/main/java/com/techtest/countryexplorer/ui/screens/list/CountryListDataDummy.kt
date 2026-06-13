@@ -1,11 +1,13 @@
 package com.techtest.countryexplorer.ui.screens.list
 
 import com.techtest.countryexplorer.domain.model.CountryModel
+import java.util.UUID
 
 object CountryDummyData {
 
     val mockCountries = listOf(
         CountryModel(
+            id = UUID.randomUUID().toString(),
             commonName = "Colombia",
             officialName = "República de Colombia",
             capital = "Bogotá",
@@ -22,6 +24,7 @@ object CountryDummyData {
             borders = listOf("BRA", "COL", "ECU", "PAN", "PER", "VEN")
         ),
         CountryModel(
+            id = UUID.randomUUID().toString(),
             commonName = "Spain",
             officialName = "Kingdom of Spain",
             capital = "Madrid",
