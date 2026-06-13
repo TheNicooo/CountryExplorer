@@ -1,4 +1,4 @@
-package com.techtest.countryexplorer.util
+package com.techtest.countryexplorer.data.network
 
 import android.annotation.SuppressLint
 import android.content.Context

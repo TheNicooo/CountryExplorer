@@ -1,20 +1,21 @@
 package com.techtest.countryexplorer.data.datasource.remote.country
 
 import com.techtest.countryexplorer.data.network.dto.CountryDto
-import com.techtest.countryexplorer.data.network.RetrofitInstance
+import com.techtest.countryexplorer.data.network.api.CountryApiService
+import jakarta.inject.Inject
 
-class CountryRemoteDataSourceImpl(
-    private val retrofit: RetrofitInstance
+class CountryRemoteDataSourceImpl @Inject constructor(
+    private val apiService: CountryApiService
 ): CountryRemoteDataSource {
 
     override suspend fun getCountryList(): List<CountryDto> {
-        return retrofit.api.getAllCountries()
+        return apiService.getAllCountries()
     }
 
     override suspend fun getCountriesByCode(
         code: String
     ): List<CountryDto> {
-        return retrofit.api.getCountriesByCode(
+        return apiService.getCountriesByCode(
             code
         )
     }
@@ -22,6 +23,6 @@ class CountryRemoteDataSourceImpl(
     override suspend fun getCountryById(
         countryId: String
     ): CountryDto? {
-        return retrofit.api.getCountryById(countryId)
+        return apiService.getCountryById(countryId)
     }
 }
