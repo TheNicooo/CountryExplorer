@@ -1,8 +1,9 @@
 package com.techtest.countryexplorer.domain.usecase
 
 import com.techtest.countryexplorer.domain.repository.country.CountryRepository
+import jakarta.inject.Inject
 
-class FetchCountryListByCodeUseCase(
+class FetchCountryListByCodeUseCase @Inject constructor(
     private val countryRepository: CountryRepository
 ) {
 

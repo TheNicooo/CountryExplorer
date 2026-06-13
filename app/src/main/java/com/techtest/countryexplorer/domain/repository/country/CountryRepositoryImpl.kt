@@ -2,10 +2,11 @@ package com.techtest.countryexplorer.domain.repository.country
 
 import com.techtest.countryexplorer.data.datasource.remote.country.CountryRemoteDataSource
 import com.techtest.countryexplorer.domain.mapper.toDomain
+import jakarta.inject.Inject
 import kotlinx.coroutines.flow.flow
 import java.io.IOException
 
-class CountryRepositoryImpl(
+class CountryRepositoryImpl @Inject constructor(
     private val countryRemoteDataSource: CountryRemoteDataSource
 ): CountryRepository {
 

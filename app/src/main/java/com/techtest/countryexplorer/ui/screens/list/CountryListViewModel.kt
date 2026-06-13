@@ -2,86 +2,90 @@ package com.techtest.countryexplorer.ui.screens.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.techtest.countryexplorer.data.network.dto.CountryDto
 import com.techtest.countryexplorer.domain.usecase.FetchCountryListByCodeUseCase
 import com.techtest.countryexplorer.domain.usecase.FetchCountryListUseCase
+import com.techtest.countryexplorer.ui.di.IoDispatcher
+import com.techtest.countryexplorer.ui.utils.failure
+import com.techtest.countryexplorer.ui.utils.launchIn
+import com.techtest.countryexplorer.ui.utils.start
+import com.techtest.countryexplorer.ui.utils.success
+import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 
-class CountryListViewModel(
+@HiltViewModel
+class CountryListViewModel @Inject constructor(
+    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     private val fetchCountryListUseCase: FetchCountryListUseCase,
     private val fetchCountryListByCodeUseCase: FetchCountryListByCodeUseCase,
 ): ViewModel() {
 
-    private val _countryListState = MutableStateFlow<CountryListState>(CountryListState.Loading)
+    private val _state = MutableStateFlow<CountryListState>(CountryListState.Loading)
+    val state: StateFlow<CountryListState> = _state.asStateFlow()
 
-    private val _filteredCountries = MutableStateFlow<List<CountryDto>>(emptyList())
-    val filteredCountries: StateFlow<List<CountryDto>> = _filteredCountries
-
-    private val _searchQuery = MutableStateFlow("")
-    val searchQuery: StateFlow<String> = _searchQuery
-
-    private val _selectedRegion = MutableStateFlow("All")
-    val selectedRegion: StateFlow<String> = _selectedRegion
+    private val _event = Channel<CountryListEvent>()
+    val event = _event.receiveAsFlow()
 
     init {
-        loadCountries()
+        handleAction(CountryListAction.LoadCountries)
     }
 
-    fun loadCountries() {
-        viewModelScope.launch {
-            val result = fetchCountryListUseCase.invoke()
-            when(result) {
-                is Result.Success -> {
-                    _countryListState.value = CountryListState.Success(result.data)
-                    _filteredCountries.value = result.data
-                }
-                is Result.Error -> {
-                    _countryListState.value = CountryListState.Error(result.exception)
-                }
-            }
+    fun handleAction(action: CountryListAction) {
+        when (action) {
+            is CountryListAction.LoadCountries -> loadCountries()
+            is CountryListAction.SearchQueryChanged -> onSearchQueryChanged(action.query)
+            is CountryListAction.RegionSelected -> onRegionSelected(action.region)
         }
     }
 
-    fun onSearchQueryChanged(query: String) {
-        _searchQuery.value = query
-        applyFilters()
+    private fun loadCountries() {
+        fetchCountryListUseCase.invoke().start {
+            _state.value = CountryListState.Loading
+        }.success { countries ->
+            _state.value = CountryListState.Success(
+                countries = countries,
+                filteredCountries = countries.sortedBy { it.region }
+            )
+        }.failure { exception ->
+            val errorMessage = exception.message ?: "Unknown error"
+            _state.value = CountryListState.Error(errorMessage)
+            _event.send(CountryListEvent.ShowError(errorMessage))
+        }.launchIn(viewModelScope, ioDispatcher)
     }
 
-    fun onRegionSelected(region: String) {
-        _selectedRegion.value = region
-        applyFilters()
+    private fun onSearchQueryChanged(query: String) {
+        val currentState = _state.value
+        if (currentState is CountryListState.Success) {
+            _state.value = currentState.copy(searchQuery = query)
+            applyFilters()
+        }
+    }
+
+    private fun onRegionSelected(region: String) {
+        val currentState = _state.value
+        if (currentState is CountryListState.Success) {
+            _state.value = currentState.copy(selectedRegion = region)
+            applyFilters()
+        }
     }
 
     private fun applyFilters() {
-        var result = _filteredCountries.value
-
-        if (_selectedRegion.value != "All") {
-            result = result.filter { it.region == _selectedRegion.value }
+        val currentState = _state.value as? CountryListState.Success ?: return
+        var result = currentState.countries
+        if (currentState.selectedRegion != "All") {
+            result = result.filter { it.region == currentState.selectedRegion }
         }
-
-        if (_searchQuery.value.isNotEmpty()) {
+        if (currentState.searchQuery.isNotEmpty()) {
             result = result.filter {
-                it.name?.common?.contains(_searchQuery.value) == true
+                it.region.contains(currentState.searchQuery, ignoreCase = true)
             }
         }
-
-        result = result.sortedBy { it.name?.common }
-        _filteredCountries.value = result
-    }
-
-    fun formatPopulation(population: Long?): String {
-        if (population == null) return "N/A"
-        return when {
-            population >= 1_000_000_000 -> String.format("%.1fB", population / 1_000_000_000.0)
-            population >= 1_000_000 -> String.format("%.1fM", population / 1_000_000.0)
-            population >= 1_000 -> String.format("%.1fK", population / 1_000.0)
-            else -> population.toString()
-        }
-    }
-
-    fun getRegions(): List<String> {
-        return listOf("All", "Africa", "Americas", "Asia", "Europe", "Oceania")
+        result = result.sortedBy { it.region }
+        _state.value = currentState.copy(filteredCountries = result)
     }
 }

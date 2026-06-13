@@ -30,133 +30,191 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil.compose.AsyncImage
-import com.techtest.countryexplorer.data.network.dto.CountryDto
+import com.techtest.countryexplorer.R
+import com.techtest.countryexplorer.domain.model.CountryModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CountryListScreen(
-    viewModel: CountryListViewModel = viewModel(),
-    onCountryClick: (CountryDto) -> Unit
+    viewModel: CountryListViewModel = hiltViewModel(),
+    onCountryClick: (CountryModel) -> Unit
 ) {
-    val countries by viewModel.filteredCountries.collectAsState()
-    val isLoading by viewModel.isLoading.collectAsState()
-    val error by viewModel.error.collectAsState()
-    val searchQuery by viewModel.searchQuery.collectAsState()
-    val selectedRegion by viewModel.selectedRegion.collectAsState()
+    val state by viewModel.state.collectAsState()
+
+    LaunchedEffect(Unit) {
+        viewModel.event.collect { event ->
+            when (event) {
+                is CountryListEvent.ShowError -> { /* Handle single-use events */ }
+            }
+        }
+    }
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Países") },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            )
-        }
+        topBar = { CountryListTopBar() }
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-        ) {
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { viewModel.onSearchQueryChanged(it) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                placeholder = { Text("Buscar país...") },
-                singleLine = true
+        CountryListContent(
+            state = state,
+            paddingValues = paddingValues,
+            onAction = { viewModel.handleAction(it) },
+            onCountryClick = onCountryClick
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CountryListTopBar(modifier: Modifier = Modifier) {
+    TopAppBar(
+        title = { Text(stringResource(id = R.string.country_list_top_bar_title)) },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            titleContentColor = MaterialTheme.colorScheme.onPrimary
+        ),
+        modifier = modifier
+    )
+}
+
+@Composable
+private fun CountryListContent(
+    modifier: Modifier = Modifier,
+    state: CountryListState,
+    paddingValues: PaddingValues,
+    onAction: (CountryListAction) -> Unit,
+    onCountryClick: (CountryModel) -> Unit
+) {
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(paddingValues)
+    ) {
+        when (state) {
+            is CountryListState.Loading -> LoadingView()
+            is CountryListState.Error -> ErrorView(
+                message = state.errorMessage,
+                onRetry = { onAction(CountryListAction.LoadCountries) }
             )
-
-            ScrollableTabRow(
-                selectedTabIndex = viewModel.getRegions().indexOf(selectedRegion),
-                modifier = Modifier.fillMaxWidth(),
-                edgePadding = 16.dp
-            ) {
-                viewModel.getRegions().forEach { region ->
-                    Tab(
-                        selected = selectedRegion == region,
-                        onClick = { viewModel.onRegionSelected(region) },
-                        text = { Text(region) }
-                    )
-                }
-            }
-
-            when {
-                isLoading -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
-                    }
-                }
-                error != null -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("Ocurrió un error", style = MaterialTheme.typography.titleMedium)
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(error ?: "")
-                            Spacer(modifier = Modifier.height(16.dp))
-                            Button(onClick = { viewModel.loadCountries() }) {
-                                Text("Reintentar")
-                            }
-                        }
-                    }
-                }
-                countries.isEmpty() -> {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("No se encontraron países")
-                    }
-                }
-                else -> {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        items(countries) { country ->
-                            CountryCard(
-                                country = country,
-                                formattedPopulation = viewModel.formatPopulation(country.population),
-                                onClick = { onCountryClick(country) }
-                            )
-                        }
-                    }
-                }
-            }
+            is CountryListState.Success -> SuccessView(
+                state = state,
+                onAction = onAction,
+                onCountryClick = onCountryClick
+            )
         }
     }
 }
 
 @Composable
-fun CountryCard(
-    country: CountryDto,
-    formattedPopulation: String,
+private fun SuccessView(
+    modifier: Modifier = Modifier,
+    state: CountryListState.Success,
+    onAction: (CountryListAction) -> Unit,
+    onCountryClick: (CountryModel) -> Unit
+) {
+    Column(modifier = modifier.fillMaxSize()) {
+        SearchBar(
+            query = state.searchQuery,
+            onQueryChange = { onAction(CountryListAction.SearchQueryChanged(it)) }
+        )
+        RegionTabs(
+            regions = state.regions,
+            selectedRegion = state.selectedRegion,
+            onRegionSelected = { onAction(CountryListAction.RegionSelected(it)) }
+        )
+        if (state.filteredCountries.isEmpty()) {
+            EmptyStateView()
+        } else {
+            CountryList(
+                countries = state.filteredCountries,
+                onCountryClick = onCountryClick
+            )
+        }
+    }
+}
+
+@Composable
+private fun SearchBar(
+    modifier: Modifier = Modifier,
+    query: String,
+    onQueryChange: (String) -> Unit
+) {
+    OutlinedTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        placeholder = { Text(stringResource(id = R.string.country_list_search_placeholder)) },
+        singleLine = true
+    )
+}
+
+@Composable
+private fun RegionTabs(
+    modifier: Modifier = Modifier,
+    regions: List<String>,
+    selectedRegion: String,
+    onRegionSelected: (String) -> Unit
+) {
+    ScrollableTabRow(
+        selectedTabIndex = regions.indexOf(selectedRegion).coerceAtLeast(0),
+        modifier = modifier.fillMaxWidth(),
+        edgePadding = 16.dp
+    ) {
+        regions.forEach { region ->
+            Tab(
+                selected = selectedRegion == region,
+                onClick = { onRegionSelected(region) },
+                text = { Text(region) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun CountryList(
+    modifier: Modifier = Modifier,
+    countries: List<CountryModel>,
+    onCountryClick: (CountryModel) -> Unit
+) {
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        items(
+            items = countries,
+            key = { it.commonName }
+        ) { country ->
+            CountryCard(
+                country = country,
+                onClick = { onCountryClick(country) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun CountryCard(
+    modifier: Modifier = Modifier,
+    country: CountryModel,
     onClick: () -> Unit
 ) {
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
@@ -169,8 +227,8 @@ fun CountryCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             AsyncImage(
-                model = country.flags?.png,
-                contentDescription = "Bandera de ${country.name?.common}",
+                model = country.flagUrl,
+                contentDescription = country.commonName,
                 modifier = Modifier
                     .size(60.dp, 40.dp)
                     .clip(RoundedCornerShape(4.dp)),
@@ -181,7 +239,7 @@ fun CountryCard(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = country.name?.common ?: "Sin nombre",
+                    text = country.commonName,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
                     maxLines = 1,
@@ -189,16 +247,125 @@ fun CountryCard(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = country.capital?.firstOrNull() ?: "Sin capital",
+                    text = country.capital,
                     fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "${country.region ?: ""} • $formattedPopulation hab.",
+                    text = stringResource(
+                        id = R.string.country_list_population_format,
+                        country.region,
+                        country.formattedPopulation
+                    ),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun LoadingView(
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+private fun ErrorView(
+    modifier: Modifier = Modifier,
+    message: String?,
+    onRetry: () -> Unit
+) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = stringResource(id = R.string.country_list_error_title),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(message ?: "")
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(onClick = onRetry) {
+                Text(stringResource(id = R.string.country_list_btn_retry))
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyStateView(
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(stringResource(id = R.string.country_list_empty_state))
+    }
+}
+
+@Preview(showBackground = true, name = "Success State")
+@Composable
+private fun CountryListScreenSuccessPreview() {
+    MaterialTheme {
+        Scaffold(
+            topBar = { CountryListTopBar() }
+        ) { paddingValues ->
+            CountryListContent(
+                state = CountryListState.Success(
+                    countries = CountryDummyData.mockCountries,
+                    filteredCountries = CountryDummyData.mockCountries
+                ),
+                paddingValues = paddingValues,
+                onAction = {},
+                onCountryClick = {}
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Loading State")
+@Composable
+private fun CountryListScreenLoadingPreview() {
+    MaterialTheme {
+        Scaffold(
+            topBar = { CountryListTopBar() }
+        ) { paddingValues ->
+            CountryListContent(
+                state = CountryListState.Loading,
+                paddingValues = paddingValues,
+                onAction = {},
+                onCountryClick = {}
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Error State")
+@Composable
+private fun CountryListScreenErrorPreview() {
+    MaterialTheme {
+        Scaffold(
+            topBar = { CountryListTopBar() }
+        ) { paddingValues ->
+            CountryListContent(
+                state = CountryListState.Error(errorMessage = "HTTP 500 Internal Server Error"),
+                paddingValues = paddingValues,
+                onAction = {},
+                onCountryClick = {}
+            )
         }
     }
 }

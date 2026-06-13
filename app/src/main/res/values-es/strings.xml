@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="country_list_top_bar_title">Países</string>
+    <string name="country_list_search_placeholder">Buscar país…</string>
+    <string name="country_list_error_title">Ocurrió un error</string>
+    <string name="country_list_empty_state">No se encontraron países</string>
+    <string name="country_list_btn_retry">Reintentar</string>
+    <string name="country_list_population_format">%1$s • %2$s hab.</string>
+</resources>
