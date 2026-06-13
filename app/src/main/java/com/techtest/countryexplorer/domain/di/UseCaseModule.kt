@@ -1,7 +1,7 @@
 package com.techtest.countryexplorer.domain.di
 
 import com.techtest.countryexplorer.domain.repository.country.CountryRepository
-import com.techtest.countryexplorer.domain.usecase.FetchCountryBiIdUseCase
+import com.techtest.countryexplorer.domain.usecase.FetchCountryByIdUseCase
 import com.techtest.countryexplorer.domain.usecase.FetchCountryListByCodeUseCase
 import com.techtest.countryexplorer.domain.usecase.FetchCountryListUseCase
 import dagger.Module
@@ -16,9 +16,9 @@ object UseCaseModule {
 
     @Provides
     @ViewModelScoped
-    fun provideFetchCountryBiIdUseCase(
+    fun provideFetchCountryByIdUseCase(
         countryRepository: CountryRepository
-    ) = FetchCountryBiIdUseCase(countryRepository)
+    ) = FetchCountryByIdUseCase(countryRepository)
 
     @Provides
     @ViewModelScoped

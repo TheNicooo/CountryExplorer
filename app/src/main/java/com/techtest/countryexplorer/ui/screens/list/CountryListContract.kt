@@ -1,12 +1,7 @@
 package com.techtest.countryexplorer.ui.screens.list
 
 import com.techtest.countryexplorer.domain.model.CountryModel
-
-object CountryListConfig {
-    const val REGION_ALL = "All"
-    const val DEFAULT_EMPTY_STRING = ""
-    val REGIONS_LIST = listOf(REGION_ALL, "Africa", "Americas", "Asia", "Europe", "Oceania")
-}
+import com.techtest.countryexplorer.util.Constants
 
 sealed class CountryListState {
     data object Loading : CountryListState()
@@ -14,9 +9,9 @@ sealed class CountryListState {
     data class Success(
         val countries: List<CountryModel>,
         val filteredCountries: List<CountryModel> = emptyList(),
-        val searchQuery: String = CountryListConfig.DEFAULT_EMPTY_STRING,
-        val selectedRegion: String = CountryListConfig.REGION_ALL,
-        val regions: List<String> = CountryListConfig.REGIONS_LIST
+        val searchQuery: String = Constants.DEFAULT_EMPTY_STRING,
+        val selectedRegion: String = Constants.REGION_ALL,
+        val regions: List<String> = Constants.REGIONS_LIST
     ) : CountryListState()
 
     data class Error(

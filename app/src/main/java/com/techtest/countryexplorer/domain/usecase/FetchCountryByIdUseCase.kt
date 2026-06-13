@@ -3,7 +3,7 @@ package com.techtest.countryexplorer.domain.usecase
 import com.techtest.countryexplorer.domain.repository.country.CountryRepository
 import jakarta.inject.Inject
 
-class FetchCountryBiIdUseCase @Inject constructor(
+class FetchCountryByIdUseCase @Inject constructor(
     private val countryRepository: CountryRepository
 ) {
 
