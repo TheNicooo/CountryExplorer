@@ -4,10 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.techtest.countryexplorer.domain.usecase.FetchCountryListUseCase
 import com.techtest.countryexplorer.ui.di.IoDispatcher
+import com.techtest.countryexplorer.ui.utils.default
 import com.techtest.countryexplorer.ui.utils.failure
+import com.techtest.countryexplorer.ui.utils.isIOEx
 import com.techtest.countryexplorer.ui.utils.launchIn
 import com.techtest.countryexplorer.ui.utils.start
 import com.techtest.countryexplorer.ui.utils.success
+import com.techtest.countryexplorer.util.Constants.ERROR_UNKNOWN
+import com.techtest.countryexplorer.util.Constants.REGION_ALL
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
@@ -50,9 +54,13 @@ class CountryListViewModel @Inject constructor(
                 filteredCountries = countries.sortedBy { it.region }
             )
         }.failure { exception ->
-            val errorMessage = exception.message ?: "Unknown error"
-            _state.value = CountryListState.Error(errorMessage)
-            _event.send(CountryListEvent.ShowError(errorMessage))
+            val errorMessage = exception.message ?: ERROR_UNKNOWN
+            exception.isIOEx {
+                _event.send(CountryListEvent.ShowError(message = errorMessage))
+            }
+            exception.default {
+                _state.value = CountryListState.Error(errorMessage)
+            }
         }.launchIn(viewModelScope, ioDispatcher)
     }
 
@@ -75,7 +83,7 @@ class CountryListViewModel @Inject constructor(
     private fun applyFilters() {
         val currentState = _state.value as? CountryListState.Success ?: return
         var result = currentState.countries
-        if (currentState.selectedRegion != "All") {
+        if (currentState.selectedRegion != REGION_ALL) {
             result = result.filter { it.region == currentState.selectedRegion }
         }
         if (currentState.searchQuery.isNotEmpty()) {
