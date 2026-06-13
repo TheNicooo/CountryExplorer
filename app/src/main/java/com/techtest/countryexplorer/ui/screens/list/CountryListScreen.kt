@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.techtest.countryexplorer.data.model.CountryDto
+import com.techtest.countryexplorer.data.network.dto.CountryDto
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

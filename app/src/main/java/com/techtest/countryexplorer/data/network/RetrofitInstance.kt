@@ -1,6 +1,6 @@
 package com.techtest.countryexplorer.data.network
 
-import com.techtest.countryexplorer.data.api.CountryApiService
+import com.techtest.countryexplorer.data.network.api.CountryApiService
 import com.techtest.countryexplorer.util.Constants
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor

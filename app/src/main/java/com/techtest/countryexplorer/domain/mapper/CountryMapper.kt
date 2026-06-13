@@ -1,6 +1,6 @@
 package com.techtest.countryexplorer.domain.mapper
 
-import com.techtest.countryexplorer.data.model.CountryDto
+import com.techtest.countryexplorer.data.network.dto.CountryDto
 import com.techtest.countryexplorer.domain.model.CountryModel
 import java.text.NumberFormat
 import java.util.Locale

@@ -2,11 +2,9 @@ package com.techtest.countryexplorer.ui.screens.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.techtest.countryexplorer.data.model.CountryDto
-import com.techtest.countryexplorer.data.network.RetrofitInstance
+import com.techtest.countryexplorer.data.network.dto.CountryDto
 import com.techtest.countryexplorer.domain.usecase.FetchCountryListByCodeUseCase
 import com.techtest.countryexplorer.domain.usecase.FetchCountryListUseCase
-import com.techtest.countryexplorer.ui.utils.start
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch

@@ -1,6 +1,6 @@
-package com.techtest.countryexplorer.data.api
+package com.techtest.countryexplorer.data.network.api
 
-import com.techtest.countryexplorer.data.model.CountryDto
+import com.techtest.countryexplorer.data.network.dto.CountryDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 

@@ -1,6 +1,6 @@
 package com.techtest.countryexplorer.data.datasource.remote.country
 
-import com.techtest.countryexplorer.data.model.CountryDto
+import com.techtest.countryexplorer.data.network.dto.CountryDto
 
 interface CountryRemoteDataSource {
 

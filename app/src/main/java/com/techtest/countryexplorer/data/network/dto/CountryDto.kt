@@ -1,4 +1,4 @@
-package com.techtest.countryexplorer.data.model
+package com.techtest.countryexplorer.data.network.dto
 
 data class CountryDto(
     val name: NameDto?,
