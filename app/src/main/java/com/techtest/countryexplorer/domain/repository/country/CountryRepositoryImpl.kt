@@ -2,8 +2,6 @@ package com.techtest.countryexplorer.domain.repository.country
 
 import com.techtest.countryexplorer.data.datasource.remote.country.CountryRemoteDataSource
 import com.techtest.countryexplorer.domain.mapper.toDomain
-import com.techtest.countryexplorer.domain.model.CountryModel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import java.io.IOException
 
@@ -41,7 +39,9 @@ class CountryRepositoryImpl(
 
     override fun fetchById(countryId: String) = flow {
         try {
-            val country = countryRemoteDataSource.getCountryById(countryId)?.toDomain()
+            val country = countryRemoteDataSource.getCountryById(
+                countryId
+            )?.toDomain()
             emit(value = Result.success(country))
         } catch (exception: Exception) {
             emit(value = Result.failure(exception))
