@@ -24,18 +24,18 @@ fun CountryDto.toDomain(): CountryModel {
         id = uuid.orEmpty(),
         commonName = name?.common ?: TEXT_UNKNOWN,
         officialName = name?.official ?: TEXT_UNKNOWN,
-        capital = capital?.joinToString(LIST_SEPARATOR) ?: TEXT_NOT_AVAILABLE,
+        capital = capital?.joinToString(LIST_SEPARATOR) { it.name.orEmpty() } ?: TEXT_NOT_AVAILABLE,
         region = region ?: TEXT_NOT_AVAILABLE,
         subregion = subregion ?: TEXT_NOT_AVAILABLE,
         formattedPopulation = formatPopulation(population),
-        formattedArea = area?.let {
-            String.format(Locale.US, FORMAT_KM2, numberFormat.format(it))
+        formattedArea = area?.value?.let { areaValue ->
+            String.format(Locale.US, FORMAT_KM2, numberFormat.format(areaValue))
         } ?: TEXT_ZERO_KM2,
         flagUrl = flags?.png ?: flags?.svg.orEmpty(),
         latitude = coordinates?.lat ?: ZERO_FLOAT,
         longitude = coordinates?.lng ?: ZERO_FLOAT,
-        languages = languages?.values?.toList() ?: emptyList(),
-        currencies = currencies?.values?.map { "${it.name} (${it.symbol})" } ?: emptyList(),
+        languages = languages?.map { it.name.orEmpty() }.orEmpty(),
+        currencies = currencies?.map { "${it.name} (${it.symbol})" } ?: emptyList(),
         timezones = timezones ?: emptyList(),
         borders = borders ?: emptyList()
     )

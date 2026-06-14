@@ -1,7 +1,7 @@
 package com.techtest.countryexplorer.util
 
 object Constants {
-    const val BASE_URL = "https://restcountries.com/v3.1/"
+    const val BASE_URL = "https://api.restcountries.com/"
     const val TIMEOUT_SECONDS = 30L
     const val REGION_ALL = "All"
     const val DEFAULT_EMPTY_STRING = ""
@@ -21,4 +21,8 @@ object Constants {
     const val LIMIT_MILLION = 1_000_000L
     const val LIMIT_THOUSAND = 1_000L
     const val LIST_SEPARATOR = ", "
+    const val HEADER_AUTHORIZATION = "Authorization"
+    const val HEADER_ACCEPT = "Accept"
+    const val MEDIATYPE_JSON = "application/json"
+    const val TOKEN_PREFIX = "Bearer "
 }

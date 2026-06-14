@@ -9,20 +9,20 @@ class CountryRemoteDataSourceImpl @Inject constructor(
 ): CountryRemoteDataSource {
 
     override suspend fun getCountryList(): List<CountryDto> {
-        return apiService.getAllCountries()
+        return apiService.getAllCountries().data.objects.orEmpty()
     }
 
     override suspend fun getCountriesByCode(
         code: String
-    ): List<CountryDto> {
+    ): List<CountryDto>? {
         return apiService.getCountriesByCode(
             code
-        )
+        ).data.objects
     }
 
     override suspend fun getCountryById(
         countryId: String
     ): CountryDto? {
-        return apiService.getCountryById(countryId)
+        return apiService.getCountryById(countryId).data.objects
     }
 }

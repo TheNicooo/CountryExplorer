@@ -1,21 +1,22 @@
 package com.techtest.countryexplorer.data.network.api
 
 import com.techtest.countryexplorer.data.network.dto.CountryDto
+import com.techtest.countryexplorer.data.network.dto.response.BaseResponseDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 
 interface CountryApiService {
 
-    @GET("all?fields=name,capital,region,subregion,population,area,flags,latlng,cca3")
-    suspend fun getAllCountries(): List<CountryDto>
+    @GET("countries/v5?pretty")
+    suspend fun getAllCountries(): BaseResponseDto<List<CountryDto>>
 
-    @GET("alpha/{code}")
+    @GET("countries/v5/alpha/{code}")
     suspend fun getCountriesByCode(
         @Path("code") code: String
-    ): List<CountryDto>
+    ): BaseResponseDto<List<CountryDto>>
 
-    @GET("alpha/{code}")
+    @GET("countries/v5/alpha/{code}")
     suspend fun getCountryById(
         @Path("code") code: String
-    ): CountryDto?
+    ): BaseResponseDto<CountryDto?>
 }

@@ -23,8 +23,14 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
         val apiKey = libs.versions.googleMapsApiKey.get()
         manifestPlaceholders["mapsApiKey"] = apiKey
+        val defaultTechnicalTestToken = "rc_live_demo"
+        val apiToken = providers.gradleProperty("COUNTRY_API_TOKEN")
+            .getOrElse(defaultTechnicalTestToken)
+        buildConfigField("String", "COUNTRY_API_TOKEN", "\"$apiToken\"")
+
         vectorDrawables {
             useSupportLibrary = true
         }

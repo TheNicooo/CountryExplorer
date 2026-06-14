@@ -83,12 +83,18 @@ class CountryListViewModel @Inject constructor(
     private fun applyFilters() {
         val currentState = _state.value as? CountryListState.Success ?: return
         var result = currentState.countries
-        if (currentState.selectedRegion != REGION_ALL) {
+        if(currentState.selectedRegion != REGION_ALL) {
             result = result.filter { it.region == currentState.selectedRegion }
         }
-        if (currentState.searchQuery.isNotEmpty()) {
-            result = result.filter {
-                it.region.contains(currentState.searchQuery, ignoreCase = true)
+        if(currentState.searchQuery.isNotEmpty()) {
+            val query = currentState.searchQuery
+            result = result.filter { country ->
+                val matchesCommonName = country.commonName.contains(query, ignoreCase = true)
+                val matchesOfficialName = country.officialName.contains(query, ignoreCase = true)
+                val matchesCapital = country.capital.contains(query, ignoreCase = true)
+                val matchesLanguages = country.languages.any { it.contains(query, ignoreCase = true) }
+
+                matchesCommonName || matchesOfficialName || matchesCapital || matchesLanguages
             }
         }
         result = result.sortedBy { it.region }

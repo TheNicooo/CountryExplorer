@@ -8,7 +8,7 @@ interface CountryRemoteDataSource {
 
     suspend fun getCountriesByCode(
         code: String
-    ): List<CountryDto>
+    ): List<CountryDto>?
 
     suspend fun getCountryById(
         countryId: String

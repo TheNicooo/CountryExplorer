@@ -1,6 +1,8 @@
 package com.techtest.countryexplorer.data.network.di
 
+import com.techtest.countryexplorer.BuildConfig
 import com.techtest.countryexplorer.data.network.api.CountryApiService
+import com.techtest.countryexplorer.data.network.interceptor.AuthInterceptor
 import com.techtest.countryexplorer.util.Constants
 import com.techtest.countryexplorer.util.Constants.TIMEOUT_SECONDS
 import dagger.Module
@@ -18,7 +20,9 @@ import java.util.concurrent.TimeUnit
 object ApiModule {
 
     @Provides
-    fun provideOkHttpClientApi(): OkHttpClient {
+    fun provideOkHttpClientApi(
+        authInterceptor: AuthInterceptor
+    ): OkHttpClient {
         val logging = HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BODY
         }
@@ -27,22 +31,28 @@ object ApiModule {
             .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
             .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
-            .addInterceptor(logging) //apply { if(BuildConfig.DEBUG) addInterceptor(logging) }
+            .addInterceptor(authInterceptor)
+            .apply { if(BuildConfig.DEBUG) addInterceptor(logging) }
             .build()
     }
 
     @Provides
-    fun provideRetrofitApi(): Retrofit {
+    fun provideRetrofitApi(
+        okHttpClient: OkHttpClient
+    ): Retrofit {
         return Retrofit.Builder()
             .baseUrl(Constants.BASE_URL)
-            .client(provideOkHttpClientApi())
+            .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
 
     @Provides
-    fun provideApiApi(): CountryApiService {
-        return provideRetrofitApi()
-            .create(CountryApiService::class.java)
+    fun provideApiApi(
+        retrofit: Retrofit
+    ): CountryApiService {
+        return retrofit.create(
+            CountryApiService::class.java
+        )
     }
 }
