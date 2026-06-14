@@ -28,6 +28,7 @@
     <dimen name="dimen_140">140dp</dimen>
     <dimen name="dimen_160">160dp</dimen>
     <dimen name="dimen_180">180dp</dimen>
+    <dimen name="dimen_200">200dp</dimen>
     <dimen name="dimen_320">320dp</dimen>
 
     <dimen name="dimen_radio_avatar">130dp</dimen>

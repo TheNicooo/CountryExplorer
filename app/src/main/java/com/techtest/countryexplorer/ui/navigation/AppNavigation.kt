@@ -13,6 +13,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.techtest.countryexplorer.ui.components.SnackBarComponent
+import com.techtest.countryexplorer.ui.screens.detail.CountryDetailScreen
 import com.techtest.countryexplorer.ui.screens.list.CountryListScreen
 import com.techtest.countryexplorer.ui.screens.welcome.WelcomeScreen
 
@@ -65,6 +66,14 @@ private fun BodyCompose(
                     snackbarHostState = snackbarHostState,
                     onNavigateToDetail = { countryId ->
                         backStack.add(AppRoutes.CountryDetailScreen(countryId = countryId))
+                    }
+                )
+            }
+            entry<AppRoutes.CountryDetailScreen> {
+                CountryDetailScreen(
+                    snackbarHostState = snackbarHostState,
+                    onNavigateBack = {
+                        backStack.removeLastOrNull()
                     }
                 )
             }

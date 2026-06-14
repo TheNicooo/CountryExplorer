@@ -10,8 +10,7 @@ sealed class CountryListState {
         val filteredCountries: List<CountryModel> = emptyList(),
         val searchQuery: String = Constants.DEFAULT_EMPTY_STRING,
         val selectedRegion: String = Constants.REGION_ALL,
-        val regions: List<String> = Constants.REGIONS_LIST,
-        val isRefreshing: Boolean = false
+        val regions: List<String> = Constants.REGIONS_LIST
     ) : CountryListState()
     data class Error(
         val errorMessage: String? = null

@@ -1,6 +1,5 @@
 package com.techtest.countryexplorer.ui.screens.detail
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.techtest.countryexplorer.domain.usecase.FetchCountryByIdUseCase
@@ -21,8 +20,7 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class CountryDetailViewModel @Inject constructor(
-    private val savedStateHandle: SavedStateHandle,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     private val fetchCountryByIdUseCase: FetchCountryByIdUseCase
 ) : ViewModel() {
 
@@ -32,14 +30,8 @@ class CountryDetailViewModel @Inject constructor(
     private val _event = Channel<CountryDetailEvent>()
     val event = _event.receiveAsFlow()
 
-    private val countryId: String? = savedStateHandle[Constants.KEY_COUNTRY_ID]
-
     init {
-        countryId?.let { id ->
-            handleAction(CountryDetailAction.LoadCountryDetail(id))
-        } ?: run {
-            _state.value = CountryDetailState.Error(Constants.ERROR_MISSING_ID)
-        }
+        handleAction(CountryDetailAction.LoadCountryDetail("id"))
     }
 
     fun handleAction(action: CountryDetailAction) {
@@ -57,10 +49,10 @@ class CountryDetailViewModel @Inject constructor(
         }
     }
 
-    private fun loadCountryDetail(id: String) {
+    private fun loadCountryDetail(countryId: String) {
         _state.value = CountryDetailState.Loading
 
-        fetchCountryByIdUseCase.invoke(id).success { countryModel ->
+        fetchCountryByIdUseCase.invoke(countryId).success { countryModel ->
             if (countryModel != null) {
                 _state.value = CountryDetailState.Success(countryDetail = countryModel)
             } else {
@@ -72,11 +64,11 @@ class CountryDetailViewModel @Inject constructor(
     }
 
     private fun retryLoad() {
-        countryId?.let { id ->
-            loadCountryDetail(id)
-        } ?: run {
-            _state.value = CountryDetailState.Error(Constants.ERROR_MISSING_ID)
-        }
+        //countryId?.let { id ->
+        //    loadCountryDetail(id)
+        //} ?: run {
+        //    _state.value = CountryDetailState.Error(Constants.ERROR_MISSING_ID)
+        //}
     }
 
     private fun handleMapSuccess() {

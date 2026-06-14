@@ -23,6 +23,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        val apiKey = libs.versions.googleMapsApiKey.get()
+        manifestPlaceholders["mapsApiKey"] = apiKey
         vectorDrawables {
             useSupportLibrary = true
         }
