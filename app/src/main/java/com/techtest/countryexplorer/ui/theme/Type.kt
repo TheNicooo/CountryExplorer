@@ -15,3 +15,10 @@ val Typography = Typography(
         letterSpacing = 0.5.sp
     )
 )
+
+val tagButton = TextStyle(
+    fontFamily = FontFamily.Default,
+    color = White80,
+    fontSize = 14.sp,
+    fontWeight = FontWeight.Normal,
+)

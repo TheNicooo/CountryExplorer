@@ -12,3 +12,12 @@ val ExplorerBlue = Color(0xFF3B82F6)
 val ExplorerDarkBlue = Color(0xFF1E3A5F)
 val ExplorerWhite = Color(0xFFFFFFFF)
 val ExplorerLightGray = Color(0xFFF5F5F5)
+
+val ForeverRed = Color(0xFFE75A5A)
+val DarkCharcoal = Color(0xFF262626)
+val MidGray = Color(0xFF797979)
+val LightSurface = Color(0xFFE0E0E0)
+val DarkSurface = Color(0xFF333333)
+val White = Color.White
+val White80 = Color(0xCCFFFFFF)
+val LightGray = Color(0xFFF7F7F7)

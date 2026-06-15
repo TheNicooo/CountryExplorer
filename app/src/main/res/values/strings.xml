@@ -1,3 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CountryExplorer</string>
+    <string name="app_name" translatable="false">CountryExplorer</string>
+    <string name="country_back" translatable="false">back</string>
+
+    <string name="country_list_top_bar_title">Countries</string>
+    <string name="country_list_search_placeholder">Search country…</string>
+    <string name="country_list_error_title">An error occurred</string>
+    <string name="country_list_empty_state">No countries found</string>
+    <string name="country_list_btn_retry">Retry</string>
+    <string name="country_list_population_format">%1$s • %2$s inhab.</string>
+    <string name="country_detail_error_title">Could not load details</string>
+    <string name="country_detail_label_capital">Capital</string>
+    <string name="country_detail_label_region">Region</string>
+    <string name="country_detail_label_subregion">Subregion</string>
+    <string name="country_detail_label_population">Population</string>
+    <string name="country_detail_label_area">Area</string>
+    <string name="country_detail_map_description">Geographical location</string>
+    <string name="country_detail_map_click_to_expand">Click to expand</string>
+    <string name="country_detail_map_click_to_collapse">Click to collapse</string>
+    <string name="country_detail_label_languages">Languages</string>
+    <string name="country_detail_label_currencies">Currencies</string>
+    <string name="country_detail_label_timezones">Timezones</string>
+    <string name="country_detail_label_borders">Bordering countries</string>
+    <string name="country_detail_no_borders">None (Island)</string>
+
 </resources>
