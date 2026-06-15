@@ -18,5 +18,10 @@
     <string name="country_detail_map_description">Geographical location</string>
     <string name="country_detail_map_click_to_expand">Click to expand</string>
     <string name="country_detail_map_click_to_collapse">Click to collapse</string>
+    <string name="country_detail_label_languages">Languages</string>
+    <string name="country_detail_label_currencies">Currencies</string>
+    <string name="country_detail_label_timezones">Timezones</string>
+    <string name="country_detail_label_borders">Bordering countries</string>
+    <string name="country_detail_no_borders">None (Island)</string>
 
 </resources>

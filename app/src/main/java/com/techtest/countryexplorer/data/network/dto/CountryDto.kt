@@ -4,23 +4,18 @@ import com.google.gson.annotations.SerializedName
 
 data class CountryDto(
     val uuid: String?,
-    @SerializedName("names")
-    val name: NameDto?,
-    @SerializedName("capitals")
-    val capital: List<CapitalDto>?,
+    val names: NameDto?,
+    val capitals: List<CapitalDto>?,
     val region: String?,
     val subregion: String?,
     val population: Long?,
-    @SerializedName("area")
     val area: AreaDto?,
-    @SerializedName("flag")
-    val flags: FlagsDto?,
+    val flag: FlagsDto?,
     val coordinates: CoordinateDto?,
     val languages: List<LanguageDto>?,
     val currencies: List<CurrencyDto>?,
     val borders: List<String>?,
     val timezones: List<String>?,
-    @SerializedName("codes")
     private val codes: CodesDto?
 ) {
     val cca3: String?
@@ -44,24 +39,20 @@ data class FlagsDto(
 )
 
 data class CoordinateDto(
-    @SerializedName("latitude")
     val lat: Double?,
-    @SerializedName("longitude")
     val lng: Double?
 )
 
 data class CurrencyDto(
+    val code: String?,
     val name: String?,
     val symbol: String?
 )
 
 data class AreaDto(
-    @SerializedName("square_kilometers")
-    val squareKilometers: Double?
-) {
-    val value: Double?
-        get() = squareKilometers
-}
+    val kilometers: Double?,
+    val miles: Double?
+)
 
 data class LanguageDto(
     val name: String?

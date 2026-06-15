@@ -37,7 +37,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.techtest.countryexplorer.R
-import com.techtest.countryexplorer.ui.screens.list.CountryDummyData
+import com.techtest.countryexplorer.util.CountryDummyData
 import com.techtest.countryexplorer.ui.theme.CountryExplorerTheme
 
 @Composable

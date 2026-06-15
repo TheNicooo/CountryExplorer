@@ -1,5 +1,7 @@
 package com.techtest.countryexplorer.data.datasource.di
 
+import com.techtest.countryexplorer.data.datasource.local.country.CountryLocalDataSource
+import com.techtest.countryexplorer.data.datasource.local.country.CountryLocalDataSourceImpl
 import com.techtest.countryexplorer.data.datasource.remote.country.CountryRemoteDataSource
 import com.techtest.countryexplorer.data.datasource.remote.country.CountryRemoteDataSourceImpl
 import dagger.Binds
@@ -15,4 +17,9 @@ abstract class DataSourceModule {
     abstract fun bindCountryRemoteDataSource(
         remoteDataSourceImpl: CountryRemoteDataSourceImpl
     ): CountryRemoteDataSource
+
+    @Binds
+    abstract fun bindCountryLocalDataSource(
+        localDataSourceImpl: CountryLocalDataSourceImpl
+    ): CountryLocalDataSource
 }

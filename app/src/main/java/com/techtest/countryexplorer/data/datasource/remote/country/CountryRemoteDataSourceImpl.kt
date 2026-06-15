@@ -15,6 +15,6 @@ class CountryRemoteDataSourceImpl @Inject constructor(
     override suspend fun getCountryById(
         countryId: String
     ): CountryDto? {
-        return apiService.getCountryById(countryId).data.objects?.first()
+        return apiService.getCountryById(countryId).data.objects?.find { it.uuid == countryId }
     }
 }

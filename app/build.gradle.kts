@@ -30,6 +30,9 @@ android {
         val apiToken = providers.gradleProperty("COUNTRY_API_TOKEN")
             .getOrElse(defaultTechnicalTestToken)
         buildConfigField("String", "COUNTRY_API_TOKEN", "\"$apiToken\"")
+        val databaseName = providers.gradleProperty("DATABASE_NAME")
+            .getOrElse("database")
+        buildConfigField("String", "DATABASE_NAME", "\"$databaseName\"")
 
         vectorDrawables {
             useSupportLibrary = true

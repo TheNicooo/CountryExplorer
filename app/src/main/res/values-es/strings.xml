@@ -16,5 +16,10 @@
     <string name="country_detail_map_description">Ubicación geográfica</string>
     <string name="country_detail_map_click_to_expand">Click para expandir</string>
     <string name="country_detail_map_click_to_collapse">Click para contraer</string>
+    <string name="country_detail_label_languages">Idiomas</string>
+    <string name="country_detail_label_currencies">Monedas</string>
+    <string name="country_detail_label_timezones">Zonas horarias</string>
+    <string name="country_detail_label_borders">Países fronterizos</string>
+    <string name="country_detail_no_borders">Ninguno (Isla)</string>
 
 </resources>

@@ -1,4 +1,4 @@
-package com.techtest.countryexplorer.ui.screens.list
+package com.techtest.countryexplorer.util
 
 import com.techtest.countryexplorer.domain.model.CountryModel
 import java.util.UUID

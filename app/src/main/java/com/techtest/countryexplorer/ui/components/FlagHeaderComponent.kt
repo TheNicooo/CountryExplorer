@@ -14,7 +14,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
 import coil.compose.AsyncImage
 import com.techtest.countryexplorer.R
-import com.techtest.countryexplorer.ui.screens.list.CountryDummyData
+import com.techtest.countryexplorer.util.CountryDummyData
 import com.techtest.countryexplorer.ui.theme.CountryExplorerTheme
 
 @Composable

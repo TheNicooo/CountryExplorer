@@ -18,17 +18,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.techtest.countryexplorer.R
 import com.techtest.countryexplorer.domain.model.CountryModel
-import com.techtest.countryexplorer.ui.screens.list.CountryDummyData
+import com.techtest.countryexplorer.util.CountryDummyData
 
 @Composable
 fun InformationCardComponent(
     modifier: Modifier = Modifier,
     country: CountryModel
 ) {
+    val languagesFormatted = country.languages.joinToString(", ")
+    val currenciesFormatted = country.currencies.joinToString(", ")
+    val timezonesFormatted = country.timezones.joinToString(", ")
+    val bordersFormatted = if (country.borders.isNotEmpty()) {
+        country.borders.joinToString(", ")
+    } else {
+        stringResource(R.string.country_detail_no_borders)
+    }
+
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(dimensionResource(R.dimen.dimen_12)),
@@ -65,6 +75,22 @@ fun InformationCardComponent(
                 label = stringResource(R.string.country_detail_label_area),
                 value = country.formattedArea
             )
+            DetailRowComponent(
+                label = stringResource(R.string.country_detail_label_languages),
+                value = languagesFormatted
+            )
+            DetailRowComponent(
+                label = stringResource(R.string.country_detail_label_currencies),
+                value = currenciesFormatted
+            )
+            DetailRowComponent(
+                label = stringResource(R.string.country_detail_label_timezones),
+                value = timezonesFormatted
+            )
+            DetailRowComponent(
+                label = stringResource(R.string.country_detail_label_borders),
+                value = bordersFormatted
+            )
         }
     }
 }
@@ -80,12 +106,15 @@ private fun DetailRowComponent(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
+            modifier = Modifier.weight(1.2f),
             text = label,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(
+            modifier = Modifier.weight(1.3f),
             text = value,
+            textAlign = TextAlign.End,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }

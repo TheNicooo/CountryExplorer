@@ -22,7 +22,7 @@ import com.techtest.countryexplorer.ui.components.InformationCardComponent
 import com.techtest.countryexplorer.ui.components.LoadingViewComponent
 import com.techtest.countryexplorer.ui.components.MapCardComponent
 import com.techtest.countryexplorer.ui.components.TopBarComponent
-import com.techtest.countryexplorer.ui.screens.list.CountryDummyData
+import com.techtest.countryexplorer.util.CountryDummyData
 import com.techtest.countryexplorer.ui.theme.CountryExplorerTheme
 import com.techtest.countryexplorer.util.Constants.DEFAULT_EMPTY_STRING
 

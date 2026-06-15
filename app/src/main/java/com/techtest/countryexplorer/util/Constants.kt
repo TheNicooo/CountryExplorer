@@ -1,5 +1,7 @@
 package com.techtest.countryexplorer.util
 
+import com.techtest.countryexplorer.BuildConfig
+
 object Constants {
     const val BASE_URL = "https://api.restcountries.com/"
     const val TIMEOUT_SECONDS = 30L
@@ -25,4 +27,7 @@ object Constants {
     const val HEADER_ACCEPT = "Accept"
     const val MEDIATYPE_JSON = "application/json"
     const val TOKEN_PREFIX = "Bearer "
+    const val DATABASE_VERSION = 1
+    const val DATABASE_NAME = BuildConfig.DATABASE_NAME
+    const val COUNTRY_NOT_FOUND = "Country not found"
 }

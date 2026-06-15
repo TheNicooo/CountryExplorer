@@ -45,6 +45,7 @@ import com.techtest.countryexplorer.domain.model.CountryModel
 import com.techtest.countryexplorer.ui.components.ErrorViewComponent
 import com.techtest.countryexplorer.ui.components.LoadingViewComponent
 import com.techtest.countryexplorer.ui.components.TopBarComponent
+import com.techtest.countryexplorer.util.CountryDummyData
 import com.techtest.countryexplorer.ui.theme.CountryExplorerTheme
 import com.techtest.countryexplorer.ui.theme.White
 
