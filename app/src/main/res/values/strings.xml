@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">CountryExplorer</string>
+    <string name="country_back" translatable="false">back</string>
 
     <string name="country_list_top_bar_title">Countries</string>
     <string name="country_list_search_placeholder">Search country…</string>

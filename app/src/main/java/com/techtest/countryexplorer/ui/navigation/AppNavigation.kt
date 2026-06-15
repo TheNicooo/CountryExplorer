@@ -69,9 +69,11 @@ private fun BodyCompose(
                     }
                 )
             }
-            entry<AppRoutes.CountryDetailScreen> {
+            entry<AppRoutes.CountryDetailScreen> { entry ->
+                val countryId = entry.countryId
                 CountryDetailScreen(
                     snackbarHostState = snackbarHostState,
+                    countryId = countryId,
                     onNavigateBack = {
                         backStack.removeLastOrNull()
                     }

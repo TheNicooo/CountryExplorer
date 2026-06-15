@@ -30,13 +30,14 @@ class CountryDetailViewModel @Inject constructor(
     private val _event = Channel<CountryDetailEvent>()
     val event = _event.receiveAsFlow()
 
-    init {
-        handleAction(CountryDetailAction.LoadCountryDetail("id"))
-    }
+    private var countryId: String? = null
 
     fun handleAction(action: CountryDetailAction) {
         when (action) {
-            is CountryDetailAction.LoadCountryDetail -> loadCountryDetail(action.countryId)
+            is CountryDetailAction.LoadCountryDetail -> {
+                this.countryId = action.countryId
+                loadCountryDetail(action.countryId)
+            }
             is CountryDetailAction.RetryLoad -> retryLoad()
             is CountryDetailAction.MapInitializationSuccess -> handleMapSuccess()
             is CountryDetailAction.MapInitializationFailed -> handleMapFailure()
@@ -64,11 +65,11 @@ class CountryDetailViewModel @Inject constructor(
     }
 
     private fun retryLoad() {
-        //countryId?.let { id ->
-        //    loadCountryDetail(id)
-        //} ?: run {
-        //    _state.value = CountryDetailState.Error(Constants.ERROR_MISSING_ID)
-        //}
+        countryId?.let { id ->
+            loadCountryDetail(id)
+        } ?: run {
+            handleFailure(Constants.ERROR_UNKNOWN)
+        }
     }
 
     private fun handleMapSuccess() {

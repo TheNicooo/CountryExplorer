@@ -24,14 +24,22 @@ import com.techtest.countryexplorer.ui.components.MapCardComponent
 import com.techtest.countryexplorer.ui.components.TopBarComponent
 import com.techtest.countryexplorer.ui.screens.list.CountryDummyData
 import com.techtest.countryexplorer.ui.theme.CountryExplorerTheme
+import com.techtest.countryexplorer.util.Constants.DEFAULT_EMPTY_STRING
 
 @Composable
 fun CountryDetailScreen(
     viewModel: CountryDetailViewModel = hiltViewModel(),
+    countryId: String = DEFAULT_EMPTY_STRING,
     snackbarHostState: SnackbarHostState,
     onNavigateBack: () -> Unit
 ) {
     val state by viewModel.state.collectAsState()
+
+    LaunchedEffect(countryId) {
+        if (countryId != DEFAULT_EMPTY_STRING) {
+            viewModel.handleAction(CountryDetailAction.LoadCountryDetail(countryId))
+        }
+    }
 
     when (val currentState = state) {
         is CountryDetailState.Loading -> LoadingViewComponent()
@@ -41,7 +49,8 @@ fun CountryDetailScreen(
         )
         is CountryDetailState.Success -> CountryDetailContent(
             state = currentState,
-            onAction = { viewModel.handleAction(it) }
+            onAction = { viewModel.handleAction(it) },
+            onNavigateBack = onNavigateBack
         )
     }
     LaunchedEffect(Unit) {
@@ -62,7 +71,8 @@ fun CountryDetailScreen(
 private fun CountryDetailContent(
     modifier: Modifier = Modifier,
     state: CountryDetailState.Success,
-    onAction: (CountryDetailAction) -> Unit
+    onAction: (CountryDetailAction) -> Unit,
+    onNavigateBack: () -> Unit
 ) {
     val country = state.countryDetail
     val scrollState = rememberScrollState()
@@ -73,7 +83,8 @@ private fun CountryDetailContent(
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.dimen_16))
     ) {
         TopBarComponent(
-            title = country.commonName
+            title = country.commonName,
+            onNavigateBack = { onNavigateBack() }
         )
         MapCardComponent(
             modifier = Modifier.padding(
@@ -112,7 +123,8 @@ private fun CountryDetailScreenSuccessPreview() {
             state = CountryDetailState.Success(
                 countryDetail = CountryDummyData.mockCountries.first()
             ),
-            onAction = {}
+            onAction = {},
+            onNavigateBack = {}
         )
     }
 }

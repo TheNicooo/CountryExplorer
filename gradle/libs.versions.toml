@@ -37,7 +37,7 @@ constraintlayoutCompose = "1.1.1"
 #Maps
 mapsCompose = "4.3.0"
 mapsPlayServices = "18.2.0"
-googleMapsApiKey = "AIzaSyD4x5m3Kj2qR8nT1vB7wY9pL0oMkHfGjXe"
+googleMapsApiKey = "AIzaSyBWXceMgB7domG4H3TtWMJ1vYpy1D0-4xk"
 
 #Retrofit
 retrofit = "2.9.0"
