@@ -1,24 +1,18 @@
 package com.techtest.countryexplorer.data.model
 
 data class CountryDto(
-    val name: NameDto?,
-    val capital: List<String>?,
+    val name: String?,
+    val capital: String?,
     val region: String?,
     val subregion: String?,
     val population: Long?,
     val area: Double?,
     val flags: FlagsDto?,
     val latlng: List<Double>?,
-    val languages: Map<String, String>?,
-    val currencies: Map<String, CurrencyDto>?,
-    val borders: List<String>?,
-    val timezones: List<String>?,
-    val cca3: String?
-)
-
-data class NameDto(
-    val common: String?,
-    val official: String?
+    val languages: List<LanguageDto>?,
+    val currencies: List<CurrencyDto>?,
+    val alpha3Code: String?,
+    val nativeName: String?
 )
 
 data class FlagsDto(
@@ -26,7 +20,15 @@ data class FlagsDto(
     val svg: String?
 )
 
+data class LanguageDto(
+    val iso639_1: String?,
+    val iso639_2: String?,
+    val name: String?,
+    val nativeName: String?
+)
+
 data class CurrencyDto(
+    val code: String?,
     val name: String?,
     val symbol: String?
 )

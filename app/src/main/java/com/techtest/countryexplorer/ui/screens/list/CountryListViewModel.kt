@@ -66,11 +66,11 @@ class CountryListViewModel : ViewModel() {
 
         if (_searchQuery.value.isNotEmpty()) {
             result = result.filter {
-                it.name?.common?.contains(_searchQuery.value) == true
+                it.name?.contains(_searchQuery.value) == true
             }
         }
 
-        result = result.sortedBy { it.name?.common }
+        result = result.sortedBy { it.name }
         _filteredCountries.value = result
     }
 

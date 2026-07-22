@@ -2,9 +2,9 @@
 
 ## Objetivo
 
-Implementar la pantalla de **detalle de un país** y conectar la navegación desde el listado existente. La aplicación utiliza la API pública [REST Countries](https://restcountries.com/) para obtener información de países del mundo.
+Implementar la pantalla de **detalle de un país** y conectar la navegación desde el listado existente. La aplicación utiliza la API pública [APICountries](https://www.apicountries.com/) para obtener información de países del mundo.
 
-**API Documentation:** https://restcountries.com/
+**API Documentation:** https://www.apicountries.com/docs
 
 **Duración:** 1 hora
 
@@ -23,6 +23,23 @@ El proyecto base incluye:
 
 ---
 
+## API Reference
+
+Base URL: `https://www.apicountries.com/`
+
+| Endpoint | Descripción |
+|----------|-------------|
+| `GET /countries` | Todos los países |
+| `GET /alpha/{code}` | País por código alpha2 o alpha3 |
+| `GET /name/{name}` | Buscar por nombre |
+| `GET /region/{region}` | Filtrar por región |
+| `GET /capital/{capital}` | Buscar por capital |
+| `GET /borders/{name}` | Países fronterizos |
+
+La API es **pública y gratuita**, no requiere autenticación ni API key.
+
+---
+
 ## Qué debe implementar el candidato
 
 ### 1. Pantalla de Detalle del País
@@ -31,7 +48,7 @@ Al seleccionar un país desde el listado, se debe navegar a una pantalla de deta
 
 - Mapa con un marcador en las coordenadas del país.
 - Bandera del país.
-- Nombre oficial y nombre común.
+- Nombre y nombre nativo.
 - Capital.
 - Región y subregión.
 - Población (formateada).
@@ -83,7 +100,7 @@ Se provee el archivo `CountryDetailContract.kt` como guía de la estructura espe
 ## Consideraciones
 
 - El proyecto base contiene código existente que **puede ser modificado** si el candidato lo considera necesario.
-- La API REST Countries es pública y no requiere autenticación.
+- La API es pública y no requiere autenticación.
 - Para el mapa se incluye la dependencia de Maps Compose. Se requiere configurar una API Key válida de Google Maps.
 - El candidato puede agregar dependencias adicionales si lo justifica.
 

@@ -170,7 +170,7 @@ fun CountryCard(
         ) {
             AsyncImage(
                 model = country.flags?.png,
-                contentDescription = "Bandera de ${country.name?.common}",
+                contentDescription = "Bandera de ${country.name}",
                 modifier = Modifier
                     .size(60.dp, 40.dp)
                     .clip(RoundedCornerShape(4.dp)),
@@ -181,7 +181,7 @@ fun CountryCard(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = country.name?.common ?: "Sin nombre",
+                    text = country.name ?: "Sin nombre",
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
                     maxLines = 1,
@@ -189,7 +189,7 @@ fun CountryCard(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = country.capital?.firstOrNull() ?: "Sin capital",
+                    text = country.capital ?: "Sin capital",
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

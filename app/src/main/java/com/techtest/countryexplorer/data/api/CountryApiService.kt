@@ -6,9 +6,12 @@ import retrofit2.http.Path
 
 interface CountryApiService {
 
-    @GET("all?fields=name,capital,region,subregion,population,area,flags,latlng,cca3")
+    @GET("countries")
     suspend fun getAllCountries(): List<CountryDto>
 
+    @GET("name/{name}")
+    suspend fun getCountryByName(@Path("name") name: String): List<CountryDto>
+
     @GET("alpha/{code}")
-    suspend fun getCountryByCode(@Path("code") code: String): List<CountryDto>
+    suspend fun getCountryByCode(@Path("code") code: String): CountryDto
 }
