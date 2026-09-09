@@ -15,4 +15,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "CountryExplorer"
 include(":app")
+include(":core:network")
  

@@ -2,13 +2,18 @@ package com.techtest.countryexplorer.ui.screens.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.techtest.countryexplorer.data.api.CountryApiService
 import com.techtest.countryexplorer.data.model.CountryDto
-import com.techtest.countryexplorer.data.network.RetrofitInstance
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class CountryListViewModel : ViewModel() {
+@HiltViewModel
+class CountryListViewModel @Inject constructor(
+    private val api: CountryApiService
+) : ViewModel() {
 
     private val _countries = MutableStateFlow<List<CountryDto>>(emptyList())
 
@@ -36,7 +41,7 @@ class CountryListViewModel : ViewModel() {
             _isLoading.value = true
             _error.value = null
             try {
-                val result = RetrofitInstance.api.getAllCountries()
+                val result = api.getAllCountries()
                 _countries.value = result
                 applyFilters()
             } catch (e: Exception) {

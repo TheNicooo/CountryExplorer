@@ -40,14 +40,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.techtest.countryexplorer.data.model.CountryDto
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CountryListScreen(
-    viewModel: CountryListViewModel = viewModel(),
+    viewModel: CountryListViewModel = hiltViewModel(),
     onCountryClick: (CountryDto) -> Unit
 ) {
     val countries by viewModel.filteredCountries.collectAsState()
