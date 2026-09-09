@@ -11,7 +11,9 @@ import androidx.compose.ui.Modifier
 import com.techtest.countryexplorer.ui.navigation.AppNavigation
 import com.techtest.countryexplorer.ui.theme.CountryExplorerTheme
 import com.techtest.countryexplorer.util.NetworkHelper
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
