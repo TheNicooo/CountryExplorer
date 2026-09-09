@@ -35,20 +35,15 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 
-    implementation(platform(libs.okhttp.bom))
-    implementation(platform(libs.retrofit.bom))
-
+    // BOMs are exposed so consumers inherit the managed versions.
+    api(platform(libs.okhttp.bom))
+    api(platform(libs.retrofit.bom))
     api(libs.retrofit)
     api(libs.okhttp)
-    implementation(platform(libs.okhttp.bom))
-    implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
 
-    implementation(platform(libs.retrofit.bom))
-    implementation(libs.retrofit)
+    implementation(libs.okhttp.logging)
     implementation(libs.converter.gson)
 
-    testImplementation(platform(libs.okhttp.bom))
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
 

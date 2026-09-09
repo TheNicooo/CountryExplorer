@@ -1,4 +1,4 @@
-# Reglas ProGuard que se propagan a los consumidores de :core:network.
+# ProGuard rules propagated to consumers of :core:network.
 
 # Retrofit / OkHttp
 -keepattributes Signature, InnerClasses, EnclosingMethod
@@ -7,6 +7,6 @@
 -dontwarn okio.**
 -dontwarn retrofit2.**
 
-# Las interfaces de API se resuelven por reflexión.
+# API interfaces are resolved via reflection.
 -if interface * { @retrofit2.http.* <methods>; }
 -keep,allowobfuscation interface <1>
